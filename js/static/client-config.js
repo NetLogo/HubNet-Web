@@ -1,9 +1,9 @@
 // Resolves the per-deployment client config (the object the server emits at
 // /js/config.js as `window.__HNW_CONFIG__`). On the main thread we read it
 // straight off `window`. Inside a Web Worker there is no `window`, so
-// `genWorker` (js/common/worker.js) forwards the config in the worker URL and we
-// recover it here from `self.location`. Without this, every worker would fall
-// back to the localhost dev defaults in domain.js/webrtc.js.
+// `genWorker` (js/common/worker.js) forwards the non-secret fields domain.js
+// needs in the worker URL and we recover them here from `self.location`. TURN
+// creds are deliberately not forwarded, so webrtc.js is main-thread only.
 
 const fromWorkerLocation = () => {
   try {
